@@ -1,5 +1,5 @@
 # ArchiveToCloud
-A set of bash and python scripts to help in preparing to archve data to an untrusted cloud
+A set of bash, python and java scripts to help in preparing to archve data to an untrusted cloud
 
 **Requirements**
 
