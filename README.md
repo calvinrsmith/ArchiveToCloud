@@ -89,7 +89,7 @@ pictures/IMG_1754.jpeg 29944832 2100007
 
 To restore everything supply the name of the chunk minus the numbers and the split file
 ```
-atc_restore.sh pictures. pictures.split | tar xv -C 1
+atc_restore.sh pictures. pictures.split | tar xv
 ```
 
 **Partial restore**
