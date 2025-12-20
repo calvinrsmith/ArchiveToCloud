@@ -24,7 +24,7 @@ compress the data,
 encrypt the data  
 branch to md5 the chunked stream to verify data integrity  
 
-After all the stages the resulting files are ready to be uploaded to the cloud.
+After all the stages the resulting chunked files, named 0000, 00001, 00002 etc, are ready to be uploaded to the cloud.  
 At any time the chunked files can be verified to ensure no data corruption has occured
 
 **Bookkeeping**
@@ -121,4 +121,16 @@ Here we see chunks 2 and 3 are required.
 To get these decrypted chunks, use the range decrypter script
 ```
 atc_decryptRange.sh pictures. pictures.split 2 3 restoreTo/
+```
+
+
+**Verify chunked files**
+To verify that the chuncked files have not changed, first create the md5s file from the split file
+```
+awk '{print $4 " *"$1}' <pictures.split >pictures.md5s
+```
+
+Then to actualy perform the check
+```
+md5sum -c pictures.md5s
 ```
