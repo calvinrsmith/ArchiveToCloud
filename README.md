@@ -94,4 +94,31 @@ atc_restore.sh pictures. pictures.split | tar xv -C 1
 
 **Partial restore**
 
-If you wish to only restore one file, say IMG_1743, first identify which file 
+If you wish to only restore only partial files, create a restore file with the files you wish to restore 
+```
+pictures/IMG_1744.jpeg
+pictures/IMG_1754.jpeg
+```
+
+then run the java script on the decrypted chunks
+```
+tarutils.Main pictures. 5242880 restore.txt pictures.index restoreTo/
+```
+
+to check which chunks are required give invalid source
+```
+tarutils.Main ictures. 5242880 restore.txt pictures.index restoreTo/
+```
+
+then it will tell you which chunks you need
+```
+missing input file: ictures.00002
+missing input file: ictures.00003
+```
+
+Here we see chunks 2 and 3 are required.
+
+To get these decrypted chunks, use the range decrypter script
+```
+atc_decryptRange.sh pictures. pictures.split 2 3 restoreTo/
+```
