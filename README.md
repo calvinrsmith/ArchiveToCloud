@@ -42,7 +42,7 @@ Script | Usage
 atc_backup.sh | The starting point.  Pipe tar into this
 atc_restore.sh | Restore the backup.  Pipe into tar
 atc_encrypt.sh | Internal script to compress and encrypt each chunk
-atc_decrypt.sh | Script to decompress and decrypt a single chunk
+atc_decrypt.sh | Internal script to decompress and decrypt a single chunk
 atc_decryptRange.sh | Script to decompress and decrypt a range of single chunks
 atc_tarindexer.py | Interal script to index a tar file
 
@@ -87,4 +87,11 @@ pictures/IMG_1754.jpeg 29944832 2100007
 
 **Example Restore**
 
-To restore everything 
+To restore everything supply the name of the chunk minus the numbers and the split file
+```
+atc_restore.sh pictures. pictures.split | tar xv -C 1
+```
+
+**Partial restore**
+
+If you wish to only restore one file, say IMG_1743, first identify which file 
