@@ -47,11 +47,44 @@ atc_decryptRange.sh | Script to decompress and decrypt a range of single chunks
 atc_tarindexer.py | Interal script to index a tar file
 
 **Example backup**
-Let's say you wish to backup your pictures directory
+Let's say you wish to backup your pictures directory into 5 meg chunks
 
 ```
-tar cv pictures | atc_backup.sh 
+tar cv pictures | atc_backup.sh pictures 5
+```
+
+This will create these files named pictures.xxxxx where the x's are replaced with increasing numbers, one for each chunk, along with the bookkeeping files.  
+pictures.md5
+```
+d809ff964680cffcac7f9de027e6560f *-
+```
+pictures.split.  one row per chunk with columns named: fileanme, encryption key, encryption iv, md5
+```
+pictures.00000   bc876e41fdba2791c57b7dbd3a3d3c1f325a2c9c57f22c52e3bdb0263a13a4d4   046644733dfe5a7a88d7e9c10d764afd  c9e2e834f1e3edd3afb25ed9249ad54e *-
+pictures.00001   c3ac82c35d3e80c326d5751479d8d087a8b16727b0e36ced054a51118762386d   c39c9a1c38e675ee761abc3076bef926  2def1d709d02d343849bdf44c24f0989 *-
+pictures.00002   2ed1cecdf892e0d0d396d397b3d4f11bfb1647c36b376e9cd6c3f4830fd9a976   1e6ee04176153bda29fffe61112e69cb  3f2826ccbba6811699911331019f2c99 *-
+pictures.00003   c20ad4579b66b6a6c692870a96f549c6ef89aed71749b1a4431388f0d86b1da8   86a9df9a0a1378a8c7322cc724927a7b  a61d12219d2975a80237532004ea6d77 *-
+pictures.00004   e49987ea32565cd72d6e084f4bbcaac2a17fd4b529b3ec9ecda0c24e63388570   f1eb69b0a45430d0414ebb95c9f8c919  b31e0476acb0bf86d353ea7d487cbbb2 *-
+pictures.00005   71e7f27b396e81c22208c11542417701b276eeb074ae37631d98431947108afc   170c5b208420d92b0ef1bcf90909e98e  ae07f28590b89adf99d36dd309ba8f8f *-
+pictures.00006   db88b334a3ad009b0968f458ea6b6717d4e620593eed4650cad4272671612ba6   c03ee0a26fd01e6577dab727790c269c  4abd3dba91e81a5dce055a869c337f33 *-
+```
+pictures.index with one row per file inside the tar with columns named: filename, offset, length
+```
+pictures 512 0
+pictures/IMG_1751.JPG 1024 313109
+pictures/IMG_1750.JPG 314880 165217
+pictures/IMG_1747.jpeg 480768 5858720
+pictures/IMG_1752.JPG 6340096 282978
+pictures/IMG_1753.JPG 6623744 263097
+pictures/IMG_1746.jpeg 6887424 2652297
+pictures/IMG_1745.jpeg 9540608 2863248
+pictures/IMG_1748.jpeg 12404736 4998664
+pictures/IMG_1749.PNG 17404416 2145089
+pictures/IMG_1744.jpeg 19550208 4632937
+pictures/IMG_1743.jpeg 24183808 5760231
+pictures/IMG_1754.jpeg 29944832 2100007
 ```
 
 **Example Restore**
 
+To restore everything 
