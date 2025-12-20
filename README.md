@@ -102,7 +102,7 @@ pictures/IMG_1754.jpeg
 
 then run the java script on the decrypted chunks
 ```
-tarutils.Main pictures. 5242880 restore.txt pictures.index restoreTo/
+java -cp tarutils.jar tarutils.Main pictures. 5242880 restore.txt pictures.index restoreTo/
 ```
 
 to check which chunks are required give invalid source
