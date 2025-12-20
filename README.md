@@ -89,7 +89,7 @@ pictures/IMG_1754.jpeg 29944832 2100007
 
 To restore everything supply the name of the chunk minus the numbers and the split file
 ```
-atc_restore.sh pictures. pictures.split | tar xv -C 1
+atc_restore.sh pictures. pictures.split | tar xv
 ```
 
 **Partial restore**
@@ -102,7 +102,7 @@ pictures/IMG_1754.jpeg
 
 then run the java script on the decrypted chunks
 ```
-tarutils.Main pictures. 5242880 restore.txt pictures.index restoreTo/
+java -cp tarutils.jar tarutils.Main pictures. 5242880 restore.txt pictures.index restoreTo/
 ```
 
 to check which chunks are required give invalid source
