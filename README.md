@@ -52,11 +52,12 @@ tar cv pictures | atc_backup.sh pictures 5
 ```
 
 This will create these files named pictures.xxxxx where the x's are replaced with increasing numbers, one for each chunk, along with the bookkeeping files.  
-pictures.md5
+
+pictures.md5  the calculated md5 for the entire stream
 ```
 d809ff964680cffcac7f9de027e6560f *-
 ```
-pictures.split.  one row per chunk with columns named: fileanme, encryption key, encryption iv, md5
+pictures.split  one row per chunk with columns named: fileanme, encryption key, encryption iv, md5
 ```
 pictures.00000   bc876e41fdba2791c57b7dbd3a3d3c1f325a2c9c57f22c52e3bdb0263a13a4d4   046644733dfe5a7a88d7e9c10d764afd  c9e2e834f1e3edd3afb25ed9249ad54e *-
 pictures.00001   c3ac82c35d3e80c326d5751479d8d087a8b16727b0e36ced054a51118762386d   c39c9a1c38e675ee761abc3076bef926  2def1d709d02d343849bdf44c24f0989 *-
