@@ -10,12 +10,10 @@ A set of bash and python scripts to help archving to untrusted cloud
 5. Data Integrity (md5)
 6. Utilize existing command line tools (bash)
 
-**Approach**
-
+**Approach**  
 The idea is to create a single stream and go though the phases, branching the stream where required.
 
-**The phases**
-
+**The phases**  
 Use tar to consolidate all the files to be stored into a single stream,  
 branch to md5 the stream to verify data integrity,  
 branch to indexing the tar to avoid needing a full download,  
@@ -27,7 +25,7 @@ branch to md5 the chunked stream to verify data integrity
 After all the stages the resulting chunked files, named 0000, 00001, 00002 etc, are ready to be uploaded to the cloud.  
 At any time the chunked files can be verified to ensure no data corruption has occured
 
-**Bookkeeping**
+**Bookkeeping**  
 There are a few bookkeeping files that need to be kept seperate from what is sent to the cloud.
 File | Usage
 --- | --- 
@@ -46,7 +44,7 @@ atc_decrypt.sh | Internal script to decompress and decrypt a single chunk
 atc_decryptRange.sh | Script to decompress and decrypt a range of single chunks
 atc_tarindexer.py | Interal script to index a tar file
 
-**Example backup**
+**Example backup**  
 Let's say you wish to backup your pictures directory into 5 meg chunks
 
 ```
@@ -85,15 +83,13 @@ pictures/IMG_1743.jpeg 24183808 5760231
 pictures/IMG_1754.jpeg 29944832 2100007
 ```
 
-**Example Restore**
-
+**Example Restore**  
 To restore everything supply the name of the chunk minus the numbers and the split file
 ```
 atc_restore.sh pictures. pictures.split | tar xv
 ```
 
-**Partial restore**
-
+**Partial restore**  
 If you wish to only restore only partial files, create a restore file with the files you wish to restore 
 ```
 pictures/IMG_1744.jpeg
@@ -124,7 +120,7 @@ atc_decryptRange.sh pictures. pictures.split 2 3 restoreTo/
 ```
 
 
-**Verify chunked files**
+**Verify chunked files**  
 To verify that the chuncked files have not changed, first create the md5s file from the split file
 ```
 awk '{print $4 " *"$1}' <pictures.split >pictures.md5s
