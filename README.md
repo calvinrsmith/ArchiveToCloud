@@ -131,3 +131,5 @@ Then to actualy perform the check
 ```
 md5sum -c pictures.md5s
 ```
+
+Donate bitcoin to show apprceation and to support projects such as this.  bc1qcvsaz0d4mp8vtl6aauj3zm2uzmrguefve7z84u
